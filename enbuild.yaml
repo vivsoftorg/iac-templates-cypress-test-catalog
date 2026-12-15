@@ -1,0 +1,8 @@
+# Read by ENBUILD at the pinned commit (ADR-0032). Optional: without it the form shows every variable.
+# `show` lists what a deployer sees; everything else is hidden and keeps its module default.
+# `lock` fixes a value, shown read-only and refused by the API and the controller.
+version: 1
+show: [stack_name, owner, environment]
+lock:
+  project: enbuild
+outputs: [stack_name, environment, owner, project]
