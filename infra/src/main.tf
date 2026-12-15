@@ -6,7 +6,10 @@ resource "null_resource" "demo" {
     }
   }
 
+  # Re-run only when an input changes. timestamp() here made every plan show a replace, so
+  # nothing ever looked in sync and every apply looked like drift.
   triggers = {
-    always_run = "${timestamp()}"
+    stack_name  = var.stack_name
+    environment = var.environment
   }
 }
